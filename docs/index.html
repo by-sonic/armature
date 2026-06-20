@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>armature — UX перед дизайном · скилл для Claude Code</title>
+<meta name="description" content="Скилл для Claude Code: проектирует удобство интерфейса до покраски. 2–3 UX-направления по мировым практикам (Nielsen, законы UX, Material 3) и вайрфрейм на выбор.">
+<meta name="keywords" content="armature, Claude Code, скилл, UX, юзабилити, вайрфрейм, прототип интерфейса, информационная архитектура, дизайн интерфейсов, эвристики Нильсена, законы UX, Material Design, Apple HIG, frontend">
+<meta name="author" content="by-sonic">
+<link rel="canonical" href="https://by-sonic.github.io/armature/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0a0f">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="armature">
+<meta property="og:title" content="armature — UX-каркас интерфейса перед дизайном">
+<meta property="og:description" content="Скилл для Claude Code: сначала удобство (UX-направления + вайрфрейм по мировым практикам), потом покраска. Wireframe — это каркас, дизайн-скилл наносит глину.">
+<meta property="og:url" content="https://by-sonic.github.io/armature/">
+<meta property="og:image" content="https://by-sonic.github.io/armature/og.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="armature — UX-каркас интерфейса перед дизайном">
+<meta name="twitter:description" content="Скилл для Claude Code: сначала удобство, потом покраска. UX-направления + вайрфрейм по мировым практикам.">
+<meta name="twitter:image" content="https://by-sonic.github.io/armature/og.svg">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "armature",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Claude Code",
+  "description": "Скилл для Claude Code, который проектирует UX-структуру интерфейса (направления + вайрфрейм по мировым практикам) до визуального дизайна.",
+  "url": "https://by-sonic.github.io/armature/",
+  "author": { "@type": "Person", "name": "by-sonic" },
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0a0a0f; --panel:#13131c; --line:#23232f; --ink:#ececf2;
+    --mut:#8a8a9a; --acc:#7c5cff; --acc2:#00d4a8; --rose:#ff5c8a;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-block;padding:13px 24px;border-radius:10px;font-weight:600;transition:.2s;cursor:pointer}
+  .btn-primary{background:var(--acc);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,92,255,.4)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--acc)}
+  .mono{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);background:rgba(10,10,15,.7);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:19px}
+  .logo span{color:var(--acc)}
+  .nav-links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:680px){.nav-links{display:none}}
+
+  /* hero */
+  header{padding:90px 0 70px;text-align:center;position:relative;overflow:hidden}
+  header::before{content:"";position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(circle,rgba(124,92,255,.18),transparent 65%);pointer-events:none}
+  .tag{display:inline-block;font-size:13px;color:var(--acc2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;margin-bottom:24px;position:relative}
+  h1{font-size:clamp(34px,6vw,58px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin-bottom:20px;position:relative}
+  h1 .g{background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lead{font-size:clamp(17px,2.4vw,21px);color:var(--mut);max-width:620px;margin:0 auto 34px;position:relative}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,4vw,36px);letter-spacing:-.02em;margin-bottom:14px;font-weight:800}
+  .sub{color:var(--mut);margin-bottom:38px;max-width:640px}
+
+  /* problem */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .card.bad{border-color:#3a2330}.card.bad h3{color:var(--rose)}
+  .card.good{border-color:#1f3a33}.card.good h3{color:var(--acc2)}
+  .card ul{list-style:none;color:var(--mut);font-size:15px}
+  .card li{padding-left:20px;position:relative;margin:7px 0}
+  .card.bad li::before{content:"✕";position:absolute;left:0;color:var(--rose)}
+  .card.good li::before{content:"✓";position:absolute;left:0;color:var(--acc2)}
+
+  /* funnel */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  @media(max-width:680px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;right:20px;font-size:40px;font-weight:800;color:var(--line)}
+  .step h3{font-size:18px;margin-bottom:8px;color:var(--acc)}
+  .step p{color:var(--mut);font-size:15px}
+
+  /* features */
+  .feat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:680px){.feat{grid-template-columns:1fr}}
+  .feat .card h3{color:var(--ink);font-size:16px}
+  .feat .card p{color:var(--mut);font-size:14px;margin-top:6px}
+
+  /* install */
+  .code{background:#06060a;border:1px solid var(--line);border-radius:12px;padding:18px 20px;overflow-x:auto}
+  .code pre{margin:0}.code .c{color:var(--mut)}.code .k{color:var(--acc2)}
+
+  /* vpn */
+  .vpn{background:linear-gradient(135deg,rgba(255,92,138,.08),rgba(124,92,255,.08));border:1px solid #3a2738;border-radius:18px;padding:36px}
+  .vpn .badge{color:var(--rose);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .vpn h2{margin:10px 0 6px}
+  .vpn .vlead{color:var(--mut);max-width:600px;margin-bottom:24px}
+  .vpn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+  @media(max-width:680px){.vpn-grid{grid-template-columns:1fr 1fr}}
+  .vpn-grid div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:14px}
+  .vpn-grid b{display:block;color:var(--ink);margin-bottom:3px}
+  .vpn-grid span{color:var(--mut);font-size:13px}
+  .btn-rose{background:var(--rose);color:#fff}
+  .btn-rose:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(255,92,138,.4)}
+  .fine{color:var(--mut);font-size:12px;margin-top:14px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--mut);font-size:14px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+  .foot a{color:var(--mut)}.foot a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo">armature<span>.</span></div>
+  <div class="nav-links">
+    <a href="#problem">Проблема</a>
+    <a href="#how">Как работает</a>
+    <a href="#install">Установка</a>
+    <a href="#vpn">RoseVPN</a>
+    <a href="https://github.com/by-sonic/armature" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="tag">скилл для Claude Code · сначала удобство, потом красота</div>
+  <h1>Сначала <span class="g">каркас удобства</span>,<br>потом покраска</h1>
+  <p class="lead">Дизайн-скиллы умеют рисовать красиво, но не делают интерфейс удобным — просто разукрашивают холст. <b>armature</b> проектирует UX по мировым практикам <i>до</i> того, как дизайн-скилл его покрасит.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#install">Установить</a>
+    <a class="btn btn-ghost" href="#how">Как это работает</a>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <h2>Почему «красиво» ≠ «удобно»</h2>
+  <p class="sub">Обычный дизайн-скилл получает запрос и сразу красит. UX-фаза — информационная архитектура, потоки, состояния — просто пропускается.</p>
+  <div class="cols">
+    <div class="card bad">
+      <h3>Обычный дизайн-скилл</h3>
+      <ul>
+        <li>Сразу рисует, не думая про структуру</li>
+        <li>Нет выбора UX-направления</li>
+        <li>Игнорирует эвристики и законы UX</li>
+        <li>Красивый, но неудобный результат</li>
+      </ul>
+    </div>
+    <div class="card good">
+      <h3>armature перед покраской</h3>
+      <ul>
+        <li>Классифицирует тип экрана</li>
+        <li>Даёт 2–3 UX-направления на выбор</li>
+        <li>Опирается на Nielsen, законы UX, Material 3, HIG</li>
+        <li>Отдаёт готовую структуру художнику</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Воронка из трёх фаз</h2>
+  <p class="sub">Wireframe — это каркас (armature), дизайн-скилл наносит глину. Чёткое разделение ролей.</p>
+  <div class="steps">
+    <div class="step">
+      <h3>UX-направления</h3>
+      <p>2–3 разных подхода: информационная архитектура + layout-паттерн + взаимодействия + обоснование по эвристикам. Опционально — live-ресерч под нестандартную задачу. Выбираешь одно.</p>
+    </div>
+    <div class="step">
+      <h3>Вайрфрейм</h3>
+      <p>Выбранное направление — серый лоу-фай макет, без цвета и бренда. Открываешь в браузере, смотришь глазами, правишь, утверждаешь.</p>
+    </div>
+    <div class="step">
+      <h3>Handoff</h3>
+      <p>Утверждённая структура передаётся в frontend-design / artifact-design как ограничение: «крась эту структуру, не меняй IA и потоки».</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Что внутри</h2>
+  <p class="sub">Вшитая база мировых UX-практик + страховка от «голой покраски».</p>
+  <div class="feat">
+    <div class="card"><h3>📚 База знаний</h3><p>Эвристики Нильсена, законы UX (Fitts, Hick, Jakob, Miller, Gestalt), паттерны Material 3 / Apple HIG / Fluent, layout'ы по 8 типам экранов, WCAG 2.2.</p></div>
+    <div class="card"><h3>🎯 Авто-триггер</h3><p>Скилл сам включается на любой UI-задаче до покраски — не нужно помнить про него.</p></div>
+    <div class="card"><h3>🪝 Хук-страховка</h3><p>PreToolUse ловит запись UI-файлов (.tsx/.jsx/.vue/.svelte/.html) без пройденной UX-фазы и мягко напоминает. Без латенси на сообщения.</p></div>
+    <div class="card"><h3>⚡ Офлайн + опц. ресерч</h3><p>Вшитая база работает мгновенно; live-ресерч подключается только под нестандартную задачу.</p></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Установка за минуту</h2>
+  <p class="sub">Нужен Node.js и git. После установки перезапусти Claude Code, чтобы подхватился хук.</p>
+  <div class="code mono"><pre><span class="c"># клонируй и установи</span>
+git clone https://github.com/by-sonic/armature.git
+cd armature
+node <span class="k">install.js</span>
+
+<span class="c"># готово — armature в ~/.claude/skills, хук в settings.json</span></pre></div>
+</div></section>
+
+<section id="vpn"><div class="wrap">
+  <div class="vpn">
+    <div class="badge">⚡ От автора · RoseVPN</div>
+    <h2>Доступ к интернету без блокировок</h2>
+    <p class="vlead">Кодишь, а Discord, YouTube или AI-сервисы не открываются? <b>RoseVPN</b> — VPN под российские блокировки 2026: два протокола (Hysteria2 + VLESS-Reality) с авто-переключением в клиенте Karing.</p>
+    <div class="vpn-grid">
+      <div><b>Два протокола</b><span>Hy2 + VLESS-Reality, авто-переключение под слой блокировки</span></div>
+      <div><b>AI через WARP</b><span>OpenAI, Anthropic, Google, Perplexity — отдельным маршрутом</span></div>
+      <div><b>Все платформы</b><span>Win / Mac / iOS / Android + роутеры и TV (Keenetic, Mikrotik, OpenWRT, Apple TV)</span></div>
+      <div><b>Приватность</b><span>Без логирования назначений трафика</span></div>
+    </div>
+    <a class="btn btn-rose" href="https://t.me/rosevpnru_bot" target="_blank" rel="noopener">Попробовать 3 дня бесплатно →</a>
+    <a class="btn btn-ghost" href="https://rosevpn.ru" target="_blank" rel="noopener" style="margin-left:10px">rosevpn.ru</a>
+    <p class="fine">Триал активируется автоматически в Telegram-боте. Связь: <a href="https://t.me/Manager_sonicX" style="color:var(--rose)">@Manager_sonicX</a></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div>armature — MIT © 2026 <a href="https://github.com/by-sonic">by-sonic</a></div>
+  <div>
+    <a href="https://github.com/by-sonic/armature">GitHub</a> ·
+    <a href="https://t.me/rosevpnru_bot">RoseVPN</a> ·
+    <a href="https://t.me/Manager_sonicX">Контакт</a>
+  </div>
+</div></footer>
+
+</body>
+</html>

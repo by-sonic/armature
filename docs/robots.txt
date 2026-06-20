@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://by-sonic.github.io/armature/sitemap.xml

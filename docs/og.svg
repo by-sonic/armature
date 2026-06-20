@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#00d4a8"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="70%">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#0a0a0f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0a0a0f"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- wireframe motif -->
+  <g stroke="#23232f" stroke-width="2" fill="none">
+    <rect x="80" y="430" width="240" height="120" rx="10"/>
+    <rect x="100" y="450" width="120" height="14" rx="5" fill="#23232f"/>
+    <rect x="100" y="478" width="200" height="10" rx="5" fill="#1a1a24"/>
+    <rect x="100" y="498" width="160" height="10" rx="5" fill="#1a1a24"/>
+  </g>
+  <text x="80" y="180" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="800" fill="#ececf2">armature<tspan fill="#7c5cff">.</tspan></text>
+  <text x="80" y="280" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="800" fill="url(#g)">Сначала каркас удобства,</text>
+  <text x="80" y="345" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="800" fill="#ececf2">потом покраска</text>
+  <text x="80" y="405" font-family="Segoe UI,Arial,sans-serif" font-size="26" fill="#8a8a9a">Скилл для Claude Code · UX по мировым практикам до дизайна</text>
+</svg>

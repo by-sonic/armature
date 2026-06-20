@@ -1,5 +1,11 @@
 # armature
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-7c5cff.svg)](LICENSE)
+[![Claude Code](https://img.shields.io/badge/Claude%20Code-skill-00d4a8.svg)](https://claude.com/claude-code)
+[![Зависимости](https://img.shields.io/badge/deps-0-blue.svg)](#)
+
+🌐 **Лендинг:** https://by-sonic.github.io/armature/
+
 UX-архитектор, который работает **перед** дизайн-скиллами.
 
 Обычные дизайн-скиллы (`frontend-design`, `artifact-design`) умеют делать
